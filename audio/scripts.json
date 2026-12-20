@@ -1,0 +1,6 @@
+{
+  "_voice": "tr-TR-AhmetNeural",
+  "sahne1": "Bugün telefonumuzu yormadan tamamen bulutta çalışan bir çizgi film ve video stüdyosu kurduk.",
+  "sahne2": "Metinleri Edge-TTS ile seslendiriyor, sahne sürelerini ffprobe ile ölçüp GSAP animasyonlarına bağlıyoruz.",
+  "sahne3": "Kodu main dalına gönderdiğimiz anda GitHub Actions final videoyu derleyip artifact olarak teslim ediyor."
+}

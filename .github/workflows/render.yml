@@ -1,0 +1,47 @@
+name: Render Video (HyperFrames + Edge-TTS, 720p)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg, Edge-TTS and HyperFrames
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install --upgrade pip edge-tts
+          npm install -g hyperframes || npm install --no-save hyperframes
+
+      - name: Generate TTS audio and durations
+        run: python scripts/tts_hazirla.py
+
+      - name: Lint HyperFrames project
+        run: npx hyperframes lint
+
+      - name: Render 720p final video
+        run: npx hyperframes render --output final_video_720p.mp4 --width 1280 --height 720
+
+      - name: Upload 720p video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-video-720p
+          path: final_video_720p.mp4
+          if-no-files-found: error

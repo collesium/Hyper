@@ -1,0 +1,27 @@
+# ── Ses hattı çıktıları ────────────────────────────────────────────────
+# Bulutta scripts/tts_hazirla.py ile yeniden üretilir (AGENTS.md).
+audio/*.mp3
+audio/sureler.json
+
+# ── Render çıktısı ─────────────────────────────────────────────────────
+# Video GitHub Actions Artifacts (final_video.mp4) üzerinden indirilir.
+final_video.mp4
+render-output/
+out/
+
+# ── HyperFrames / Node ─────────────────────────────────────────────────
+node_modules/
+.hyperframes/
+.cache/
+*.log
+
+# ── Python ─────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ── Editör ve işletim sistemi ──────────────────────────────────────────
+.DS_Store
+.idea/
+.vscode/
